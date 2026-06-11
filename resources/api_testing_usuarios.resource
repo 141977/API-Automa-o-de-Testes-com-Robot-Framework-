@@ -13,7 +13,7 @@ Criar um usuário novo
 Cadastrar o usuário criado na ServeRest
     [Arguments]  ${email}  ${status_code_desejado}
     ${body}  Create Dictionary
-    ...      nome=Fulano da Silva
+    ...      nome=Rodrigo Maia B3
     ...      email=${email}
     ...      password=1234
     ...      administrador=true   
@@ -50,6 +50,24 @@ Vou repetir o cadastro do usuário
 Verificar se a API não permitiu o cadastro repetido
     Dictionary Should Contain Item    ${RESPOSTA}    message    Este email já está sendo usado
 
+Realizar Login com o usuário
+    ${body}  Create Dictionary
+    ...      email=${EMAIL_TESTE}
+    ...      password=1234
+
+    ${resposta_login}  POST On Session
+    ...          alias=ServeRest
+    ...          url=/login
+    ...          json=${body}
+    ...          expected_status=200
+
+    Log  ${resposta_login.json()}
+    Set Test Variable    ${RESPOSTA_LOGIN}    ${resposta_login.json()}
+
+Conferir se o Login ocorreu com sucesso
+    Log  ${RESPOSTA_LOGIN}
+    Dictionary Should Contain Item    ${RESPOSTA_LOGIN}    message    Login realizado com sucesso
+
 Consultar os dados do novo usuário
     ${resposta_consulta}  GET On Session  alias=ServeRest  url=/usuarios/${ID_USUARIO}  expected_status=200
    
@@ -65,7 +83,7 @@ Consultar os dados do novo usuário
 
 Conferir os dados retornados
     Log   ${RESP_CONSULTA}
-    Dictionary Should Contain Item    ${RESP_CONSULTA}    nome            Fulano da Silva
+    Dictionary Should Contain Item    ${RESP_CONSULTA}    nome            Rodrigo Maia B3
     Dictionary Should Contain Item    ${RESP_CONSULTA}    email           ${EMAIL_TESTE}
     Dictionary Should Contain Item    ${RESP_CONSULTA}    password        1234
     Dictionary Should Contain Item    ${RESP_CONSULTA}    administrador   true
