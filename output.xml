@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.5 on win32)" generated="2026-06-11T10:38:32.288726" rpa="false" schemaversion="5">
+<suite id="s1" name="Api Testing Usuarios" source="C:\ApiTesting\tests\api_testing_usuarios.robot">
+<test id="s1-t1" name="Cenário 01: Cadastrar um novo usuário com sucesso na ServeRest" line="6">
+<kw name="Criar um usuário novo" owner="api_testing_usuarios">
+<kw name="Generate Random String" owner="String">
+<msg time="2026-06-11T10:38:32.925479" level="INFO">${palavra_aleatoria} = qHLi</msg>
+<var>${palavra_aleatoria}</var>
+<arg>length=4</arg>
+<arg>chars=[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-06-11T10:38:32.922597" elapsed="0.002988"/>
+</kw>
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-06-11T10:38:32.926248" level="INFO">${palavra_aleatoria} = qhli</msg>
+<var>${palavra_aleatoria}</var>
+<arg>${palavra_aleatoria}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-06-11T10:38:32.925862" elapsed="0.000434"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:32.927728" level="INFO">${EMAIL_TESTE} = qhli@emailteste.com</msg>
+<arg>${EMAIL_TESTE}</arg>
+<arg>${palavra_aleatoria}@emailteste.com</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:32.926489" elapsed="0.001328"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:32.928377" level="INFO">qhli@emailteste.com</msg>
+<arg>${EMAIL_TESTE}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:32.927997" elapsed="0.000447"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:32.915885" elapsed="0.012740"/>
+</kw>
+<kw name="Cadastrar o usuário criado na ServeRest" owner="api_testing_usuarios">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-11T10:38:32.940723" level="INFO">${body} = {'nome': 'Fulano da Silva', 'email': 'qhli@emailteste.com', 'password': '1234', 'administrador': 'true'}</msg>
+<var>${body}</var>
+<arg>nome=Fulano da Silva</arg>
+<arg>email=${email}</arg>
+<arg>password=1234</arg>
+<arg>administrador=true</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-11T10:38:32.939776" elapsed="0.001015"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:32.941478" level="INFO">{'nome': 'Fulano da Silva', 'email': 'qhli@emailteste.com', 'password': '1234', 'administrador': 'true'}</msg>
+<arg>${body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:32.941029" elapsed="0.000532"/>
+</kw>
+<kw name="Criar Sessão na ServeRest" owner="api_testing_usuarios">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-11T10:38:32.942675" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-11T10:38:32.942200" elapsed="0.000517"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-06-11T10:38:32.943180" level="INFO">Creating Session using : alias=ServeRest, url=https://serverest.dev, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=ServeRest</arg>
+<arg>url=https://serverest.dev</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-06-11T10:38:32.942874" elapsed="0.000639"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:32.941808" elapsed="0.001823"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-06-11T10:38:39.171483" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '104'} 
+ body=b'{"nome": "Fulano da Silva", "email": "qhli@emailteste.com", "password": "1234", "administrador": "true"}' 
+ </msg>
+<msg time="2026-06-11T10:38:39.171893" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '7fcd60f0edddebcd3e474e8f31b139c8', 'date': 'Thu, 11 Jun 2026 13:38:38 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "K615UB0yZTDyqzUE"
+} 
+ </msg>
+<msg time="2026-06-11T10:38:39.172090" level="INFO">C:\Users\USER X\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'serverest.dev'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-06-11T10:38:39.185970" level="INFO">${resposta} = &lt;Response [201]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=ServeRest</arg>
+<arg>url=/usuarios</arg>
+<arg>json=${body}</arg>
+<arg>expected_status=${status_code_desejado}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-11T10:38:32.943770" elapsed="6.242799"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.189072" level="INFO">{'message': 'Cadastro realizado com sucesso', '_id': 'K615UB0yZTDyqzUE'}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.186957" elapsed="0.002224"/>
+</kw>
+<if>
+<branch type="IF" condition="${resposta.status_code} == 201">
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.193222" level="INFO">${ID_USUARIO} = K615UB0yZTDyqzUE</msg>
+<arg>${ID_USUARIO}</arg>
+<arg>${resposta.json()["_id"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.190983" elapsed="0.002364"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:39.189446" elapsed="0.003987"/>
+</branch>
+<status status="PASS" start="2026-06-11T10:38:39.189360" elapsed="0.004156"/>
+</if>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.194835" level="INFO">${RESPOSTA} = {'message': 'Cadastro realizado com sucesso', '_id': 'K615UB0yZTDyqzUE'}</msg>
+<arg>${RESPOSTA}</arg>
+<arg>${resposta.json()}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.193732" elapsed="0.001204"/>
+</kw>
+<arg>email=${EMAIL_TESTE}</arg>
+<arg>status_code_desejado=201</arg>
+<status status="PASS" start="2026-06-11T10:38:32.936966" elapsed="6.258193"/>
+</kw>
+<kw name="Conferir se o usuário foi cadastrado corretamente" owner="api_testing_usuarios">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.202205" level="INFO">{'message': 'Cadastro realizado com sucesso', '_id': 'K615UB0yZTDyqzUE'}</msg>
+<arg>${RESPOSTA}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.201749" elapsed="0.000542"/>
+</kw>
+<kw name="Dictionary Should Contain Item" owner="Collections">
+<arg>${RESPOSTA}</arg>
+<arg>message</arg>
+<arg>Cadastro realizado com sucesso</arg>
+<doc>An item of ``key`` / ``value`` must be found in a ``dictionary``.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.202454" elapsed="0.000286"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<arg>${RESPOSTA}</arg>
+<arg>_id</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.203019" elapsed="0.000383"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:39.200552" elapsed="0.002953"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:32.912999" elapsed="6.292149"/>
+</test>
+<test id="s1-t2" name="Cenário 02: Cadastrar um usuário já existente" line="11">
+<kw name="Criar um usuário novo" owner="api_testing_usuarios">
+<kw name="Generate Random String" owner="String">
+<msg time="2026-06-11T10:38:39.266879" level="INFO">${palavra_aleatoria} = kcqT</msg>
+<var>${palavra_aleatoria}</var>
+<arg>length=4</arg>
+<arg>chars=[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.266459" elapsed="0.000475"/>
+</kw>
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-06-11T10:38:39.267452" level="INFO">${palavra_aleatoria} = kcqt</msg>
+<var>${palavra_aleatoria}</var>
+<arg>${palavra_aleatoria}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.267180" elapsed="0.000318"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.271315" level="INFO">${EMAIL_TESTE} = kcqt@emailteste.com</msg>
+<arg>${EMAIL_TESTE}</arg>
+<arg>${palavra_aleatoria}@emailteste.com</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.267675" elapsed="0.003757"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.273121" level="INFO">kcqt@emailteste.com</msg>
+<arg>${EMAIL_TESTE}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.271647" elapsed="0.001588"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:39.265934" elapsed="0.007412"/>
+</kw>
+<kw name="Cadastrar o usuário criado na ServeRest" owner="api_testing_usuarios">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.280163" level="INFO">${body} = {'nome': 'Fulano da Silva', 'email': 'kcqt@emailteste.com', 'password': '1234', 'administrador': 'true'}</msg>
+<var>${body}</var>
+<arg>nome=Fulano da Silva</arg>
+<arg>email=${email}</arg>
+<arg>password=1234</arg>
+<arg>administrador=true</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.279425" elapsed="0.000796"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.280961" level="INFO">{'nome': 'Fulano da Silva', 'email': 'kcqt@emailteste.com', 'password': '1234', 'administrador': 'true'}</msg>
+<arg>${body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.280458" elapsed="0.000581"/>
+</kw>
+<kw name="Criar Sessão na ServeRest" owner="api_testing_usuarios">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.282234" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.281707" elapsed="0.000579"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-06-11T10:38:39.282791" level="INFO">Creating Session using : alias=ServeRest, url=https://serverest.dev, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=ServeRest</arg>
+<arg>url=https://serverest.dev</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-06-11T10:38:39.282487" elapsed="0.000599"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:39.281291" elapsed="0.002233"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-06-11T10:38:39.708394" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '104'} 
+ body=b'{"nome": "Fulano da Silva", "email": "kcqt@emailteste.com", "password": "1234", "administrador": "true"}' 
+ </msg>
+<msg time="2026-06-11T10:38:39.708645" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '370d90a1e24422a7eb78909df4fe42f2', 'date': 'Thu, 11 Jun 2026 13:38:39 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "K9SCzA7yqDOzB61P"
+} 
+ </msg>
+<msg time="2026-06-11T10:38:39.708819" level="INFO">C:\Users\USER X\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'serverest.dev'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-06-11T10:38:39.710619" level="INFO">${resposta} = &lt;Response [201]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=ServeRest</arg>
+<arg>url=/usuarios</arg>
+<arg>json=${body}</arg>
+<arg>expected_status=${status_code_desejado}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.283937" elapsed="0.426747"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.711882" level="INFO">{'message': 'Cadastro realizado com sucesso', '_id': 'K9SCzA7yqDOzB61P'}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.710976" elapsed="0.000961"/>
+</kw>
+<if>
+<branch type="IF" condition="${resposta.status_code} == 201">
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.714346" level="INFO">${ID_USUARIO} = K9SCzA7yqDOzB61P</msg>
+<arg>${ID_USUARIO}</arg>
+<arg>${resposta.json()["_id"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.712811" elapsed="0.001618"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:39.712087" elapsed="0.002405"/>
+</branch>
+<status status="PASS" start="2026-06-11T10:38:39.712038" elapsed="0.002506"/>
+</if>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.715580" level="INFO">${RESPOSTA} = {'message': 'Cadastro realizado com sucesso', '_id': 'K9SCzA7yqDOzB61P'}</msg>
+<arg>${RESPOSTA}</arg>
+<arg>${resposta.json()}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.714711" elapsed="0.000941"/>
+</kw>
+<arg>email=${EMAIL_TESTE}</arg>
+<arg>status_code_desejado=201</arg>
+<status status="PASS" start="2026-06-11T10:38:39.277616" elapsed="0.438127"/>
+</kw>
+<kw name="Vou repetir o cadastro do usuário" owner="api_testing_usuarios">
+<kw name="Cadastrar o usuário criado na ServeRest" owner="api_testing_usuarios">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.719367" level="INFO">${body} = {'nome': 'Fulano da Silva', 'email': 'kcqt@emailteste.com', 'password': '1234', 'administrador': 'true'}</msg>
+<var>${body}</var>
+<arg>nome=Fulano da Silva</arg>
+<arg>email=${email}</arg>
+<arg>password=1234</arg>
+<arg>administrador=true</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.718746" elapsed="0.000685"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.720087" level="INFO">{'nome': 'Fulano da Silva', 'email': 'kcqt@emailteste.com', 'password': '1234', 'administrador': 'true'}</msg>
+<arg>${body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.719738" elapsed="0.000413"/>
+</kw>
+<kw name="Criar Sessão na ServeRest" owner="api_testing_usuarios">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-11T10:38:39.721237" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.720735" elapsed="0.000548"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-06-11T10:38:39.721706" level="INFO">Creating Session using : alias=ServeRest, url=https://serverest.dev, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=ServeRest</arg>
+<arg>url=https://serverest.dev</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-06-11T10:38:39.721440" elapsed="0.000479"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:39.720364" elapsed="0.001645"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-06-11T10:38:40.068647" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '104'} 
+ body=b'{"nome": "Fulano da Silva", "email": "kcqt@emailteste.com", "password": "1234", "administrador": "true"}' 
+ </msg>
+<msg time="2026-06-11T10:38:40.068751" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=400, reason=Bad Request 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '887f87c6cedf7b88bd4093f4474201cc', 'date': 'Thu, 11 Jun 2026 13:38:39 GMT', 'server': 'Google Frontend', 'Content-Length': '53'} 
+ body={
+    "message": "Este email já está sendo usado"
+} 
+ </msg>
+<msg time="2026-06-11T10:38:40.421010" level="INFO">C:\Users\USER X\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'serverest.dev'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-06-11T10:38:40.423044" level="INFO">${resposta} = &lt;Response [400]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=ServeRest</arg>
+<arg>url=/usuarios</arg>
+<arg>json=${body}</arg>
+<arg>expected_status=${status_code_desejado}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-11T10:38:39.722123" elapsed="0.700989"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.424141" level="INFO">{'message': 'Este email já está sendo usado'}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.423333" elapsed="0.000887"/>
+</kw>
+<if>
+<branch type="IF" condition="${resposta.status_code} == 201">
+<kw name="Set Test Variable" owner="BuiltIn">
+<arg>${ID_USUARIO}</arg>
+<arg>${resposta.json()["_id"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="NOT RUN" start="2026-06-11T10:38:40.425067" elapsed="0.000029"/>
+</kw>
+<status status="NOT RUN" start="2026-06-11T10:38:40.424358" elapsed="0.000789"/>
+</branch>
+<status status="PASS" start="2026-06-11T10:38:40.424319" elapsed="0.000867"/>
+</if>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.426210" level="INFO">${RESPOSTA} = {'message': 'Este email já está sendo usado'}</msg>
+<arg>${RESPOSTA}</arg>
+<arg>${resposta.json()}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.425299" elapsed="0.000992"/>
+</kw>
+<arg>email=${EMAIL_TESTE}</arg>
+<arg>status_code_desejado=400</arg>
+<status status="PASS" start="2026-06-11T10:38:39.718038" elapsed="0.708342"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:39.717340" elapsed="0.709103"/>
+</kw>
+<kw name="Verificar se a API não permitiu o cadastro repetido" owner="api_testing_usuarios">
+<kw name="Dictionary Should Contain Item" owner="Collections">
+<arg>${RESPOSTA}</arg>
+<arg>message</arg>
+<arg>Este email já está sendo usado</arg>
+<doc>An item of ``key`` / ``value`` must be found in a ``dictionary``.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.427385" elapsed="0.000251"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:40.426975" elapsed="0.000746"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:39.259515" elapsed="1.168956"/>
+</test>
+<test id="s1-t3" name="Cenário 03: Consultar os dados de um novo usuário" line="17">
+<kw name="Criar um usuário novo" owner="api_testing_usuarios">
+<kw name="Generate Random String" owner="String">
+<msg time="2026-06-11T10:38:40.430829" level="INFO">${palavra_aleatoria} = iVaZ</msg>
+<var>${palavra_aleatoria}</var>
+<arg>length=4</arg>
+<arg>chars=[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.430493" elapsed="0.000383"/>
+</kw>
+<kw name="Convert To Lower Case" owner="String">
+<msg time="2026-06-11T10:38:40.432074" level="INFO">${palavra_aleatoria} = ivaz</msg>
+<var>${palavra_aleatoria}</var>
+<arg>${palavra_aleatoria}</arg>
+<doc>Converts string to lower case.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.431035" elapsed="0.001088"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.433354" level="INFO">${EMAIL_TESTE} = ivaz@emailteste.com</msg>
+<arg>${EMAIL_TESTE}</arg>
+<arg>${palavra_aleatoria}@emailteste.com</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.432306" elapsed="0.001142"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.433996" level="INFO">ivaz@emailteste.com</msg>
+<arg>${EMAIL_TESTE}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.433627" elapsed="0.000436"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:40.430099" elapsed="0.004051"/>
+</kw>
+<kw name="Cadastrar o usuário criado na ServeRest" owner="api_testing_usuarios">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.435523" level="INFO">${body} = {'nome': 'Fulano da Silva', 'email': 'ivaz@emailteste.com', 'password': '1234', 'administrador': 'true'}</msg>
+<var>${body}</var>
+<arg>nome=Fulano da Silva</arg>
+<arg>email=${email}</arg>
+<arg>password=1234</arg>
+<arg>administrador=true</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.435167" elapsed="0.000385"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.435907" level="INFO">{'nome': 'Fulano da Silva', 'email': 'ivaz@emailteste.com', 'password': '1234', 'administrador': 'true'}</msg>
+<arg>${body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.435698" elapsed="0.000248"/>
+</kw>
+<kw name="Criar Sessão na ServeRest" owner="api_testing_usuarios">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.436816" level="INFO">${headers} = {'accept': 'application/json', 'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>accept=application/json</arg>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.436426" elapsed="0.000426"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-06-11T10:38:40.437183" level="INFO">Creating Session using : alias=ServeRest, url=https://serverest.dev, headers={'accept': 'application/json', 'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>alias=ServeRest</arg>
+<arg>url=https://serverest.dev</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-06-11T10:38:40.436976" elapsed="0.000376"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:40.436073" elapsed="0.001351"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-06-11T10:38:40.785205" level="INFO">POST Request : url=https://serverest.dev/usuarios 
+ path_url=/usuarios 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '104'} 
+ body=b'{"nome": "Fulano da Silva", "email": "ivaz@emailteste.com", "password": "1234", "administrador": "true"}' 
+ </msg>
+<msg time="2026-06-11T10:38:40.785320" level="INFO">POST Response : url=https://serverest.dev/usuarios 
+ status=201, reason=Created 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '169964029064baf869d2e752a37819f5', 'date': 'Thu, 11 Jun 2026 13:38:40 GMT', 'server': 'Google Frontend', 'Content-Length': '82'} 
+ body={
+    "message": "Cadastro realizado com sucesso",
+    "_id": "aqhaqZncyJkTZizD"
+} 
+ </msg>
+<msg time="2026-06-11T10:38:40.785419" level="INFO">C:\Users\USER X\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'serverest.dev'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-06-11T10:38:40.785783" level="INFO">${resposta} = &lt;Response [201]&gt;</msg>
+<var>${resposta}</var>
+<arg>alias=ServeRest</arg>
+<arg>url=/usuarios</arg>
+<arg>json=${body}</arg>
+<arg>expected_status=${status_code_desejado}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.437526" elapsed="0.348318"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.786818" level="INFO">{'message': 'Cadastro realizado com sucesso', '_id': 'aqhaqZncyJkTZizD'}</msg>
+<arg>${resposta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.786115" elapsed="0.000775"/>
+</kw>
+<if>
+<branch type="IF" condition="${resposta.status_code} == 201">
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.789066" level="INFO">${ID_USUARIO} = aqhaqZncyJkTZizD</msg>
+<arg>${ID_USUARIO}</arg>
+<arg>${resposta.json()["_id"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.787678" elapsed="0.001453"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:40.787019" elapsed="0.002170"/>
+</branch>
+<status status="PASS" start="2026-06-11T10:38:40.786985" elapsed="0.002249"/>
+</if>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.790153" level="INFO">${RESPOSTA} = {'message': 'Cadastro realizado com sucesso', '_id': 'aqhaqZncyJkTZizD'}</msg>
+<arg>${RESPOSTA}</arg>
+<arg>${resposta.json()}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.789392" elapsed="0.000800"/>
+</kw>
+<arg>email=${EMAIL_TESTE}</arg>
+<arg>status_code_desejado=201</arg>
+<status status="PASS" start="2026-06-11T10:38:40.434744" elapsed="0.355504"/>
+</kw>
+<kw name="Consultar os dados do novo usuário" owner="api_testing_usuarios">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-11T10:38:40.957831" level="INFO">GET Request : url=https://serverest.dev/usuarios/aqhaqZncyJkTZizD 
+ path_url=/usuarios/aqhaqZncyJkTZizD 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate, zstd', 'accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-06-11T10:38:40.957936" level="INFO">GET Response : url=https://serverest.dev/usuarios/aqhaqZncyJkTZizD 
+ status=200, reason=OK 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '74fced54b6376ae969d2e752a378105f', 'date': 'Thu, 11 Jun 2026 13:38:40 GMT', 'server': 'Google Frontend', 'Content-Length': '153'} 
+ body={
+    "nome": "Fulano da Silva",
+    "email": "ivaz@emailteste.com",
+    "password": "1234",
+    "administrador": "true",
+    "_id": "aqhaqZncyJkTZizD"
+} 
+ </msg>
+<msg time="2026-06-11T10:38:40.958038" level="INFO">C:\Users\USER X\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'serverest.dev'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-06-11T10:38:40.958324" level="INFO">${resposta_consulta} = &lt;Response [200]&gt;</msg>
+<var>${resposta_consulta}</var>
+<arg>alias=ServeRest</arg>
+<arg>url=/usuarios/${ID_USUARIO}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.790872" elapsed="0.167511"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.959245" level="INFO">200</msg>
+<arg>${resposta_consulta.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.958617" elapsed="0.000693"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.959989" level="INFO">OK</msg>
+<arg>${resposta_consulta.reason}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.959431" elapsed="0.000605"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.960678" level="INFO">{'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': '74fced54b6376ae969d2e752a378105f', 'date': 'Thu, 11 Jun 2026 13:38:40 GMT', 'server': 'Google Frontend', 'Content-Length': '153'}</msg>
+<arg>${resposta_consulta.headers}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.960153" elapsed="0.000606"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.961359" level="INFO">0:00:00.166099</msg>
+<arg>${resposta_consulta.elapsed}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.960866" elapsed="0.000542"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.962035" level="INFO">{
+    "nome": "Fulano da Silva",
+    "email": "ivaz@emailteste.com",
+    "password": "1234",
+    "administrador": "true",
+    "_id": "aqhaqZncyJkTZizD"
+}</msg>
+<arg>${resposta_consulta.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.961513" elapsed="0.000567"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.962692" level="INFO">{'nome': 'Fulano da Silva', 'email': 'ivaz@emailteste.com', 'password': '1234', 'administrador': 'true', '_id': 'aqhaqZncyJkTZizD'}</msg>
+<arg>${resposta_consulta.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.962172" elapsed="0.000572"/>
+</kw>
+<kw name="Set Test Variable" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.963920" level="INFO">${RESP_CONSULTA} = {'nome': 'Fulano da Silva', 'email': 'ivaz@emailteste.com', 'password': '1234', 'administrador': 'true', '_id': 'aqhaqZncyJkTZizD'}</msg>
+<arg>${RESP_CONSULTA}</arg>
+<arg>${resposta_consulta.json()}</arg>
+<doc>Makes a variable available everywhere within the scope of the current test.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.962860" elapsed="0.001115"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:40.790619" elapsed="0.173414"/>
+</kw>
+<kw name="Conferir os dados retornados" owner="api_testing_usuarios">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-11T10:38:40.965009" level="INFO">{'nome': 'Fulano da Silva', 'email': 'ivaz@emailteste.com', 'password': '1234', 'administrador': 'true', '_id': 'aqhaqZncyJkTZizD'}</msg>
+<arg>${RESP_CONSULTA}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.964749" elapsed="0.000311"/>
+</kw>
+<kw name="Dictionary Should Contain Item" owner="Collections">
+<arg>${RESP_CONSULTA}</arg>
+<arg>nome</arg>
+<arg>Fulano da Silva</arg>
+<doc>An item of ``key`` / ``value`` must be found in a ``dictionary``.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.965174" elapsed="0.000186"/>
+</kw>
+<kw name="Dictionary Should Contain Item" owner="Collections">
+<arg>${RESP_CONSULTA}</arg>
+<arg>email</arg>
+<arg>${EMAIL_TESTE}</arg>
+<doc>An item of ``key`` / ``value`` must be found in a ``dictionary``.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.965508" elapsed="0.000247"/>
+</kw>
+<kw name="Dictionary Should Contain Item" owner="Collections">
+<arg>${RESP_CONSULTA}</arg>
+<arg>password</arg>
+<arg>1234</arg>
+<doc>An item of ``key`` / ``value`` must be found in a ``dictionary``.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.965895" elapsed="0.000212"/>
+</kw>
+<kw name="Dictionary Should Contain Item" owner="Collections">
+<arg>${RESP_CONSULTA}</arg>
+<arg>administrador</arg>
+<arg>true</arg>
+<doc>An item of ``key`` / ``value`` must be found in a ``dictionary``.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.966243" elapsed="0.000203"/>
+</kw>
+<kw name="Dictionary Should Contain Item" owner="Collections">
+<arg>${RESP_CONSULTA}</arg>
+<arg>_id</arg>
+<arg>${ID_USUARIO}</arg>
+<doc>An item of ``key`` / ``value`` must be found in a ``dictionary``.</doc>
+<status status="PASS" start="2026-06-11T10:38:40.966587" elapsed="0.000264"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:40.964393" elapsed="0.002572"/>
+</kw>
+<status status="PASS" start="2026-06-11T10:38:40.429244" elapsed="0.538199"/>
+</test>
+<status status="PASS" start="2026-06-11T10:38:32.294503" elapsed="8.673709"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Api Testing Usuarios" id="s1" pass="3" fail="0" skip="0">Api Testing Usuarios</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
